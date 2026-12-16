@@ -304,13 +304,15 @@ button {
 .hero {
   position: relative;
   width: 100%;
-  padding-block: var(--space-md) var(--space-lg);
   background-repeat: no-repeat;
-  background-image: url("./images/bird-armour-mobile-375x200-mountains.webp");
   background-color: var(--gradient-main);
-  background-size: contain;
-  background-position: right bottom;
-  aspect-ratio: 15 / 8;
+  padding-block: var(--space-md) 28%;
+  background-image: url("./images/bird-armour-mobile-wide.webp");
+  height: auto;
+  margin-inline: auto;
+  aspect-ratio: auto;
+  background-size: 100% auto;
+  background-position: center bottom;
 }
 
 .hero-box {
@@ -647,6 +649,7 @@ button {
     background-image: url("images/bird-armour-desktop.webp");
     background-size: cover;
     background-position: 100% 50%;
+    padding-block: var(--space-md) var(--space-lg);
     aspect-ratio: 1700 / 500;
   }
 
