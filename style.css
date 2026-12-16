@@ -15,10 +15,10 @@
   --badge-custom-text: #7a5512;
   --deep-red: #991B1B;
   --gradient-main: radial-gradient(
-      ellipse at center,
-      #E8DBC8 0%,
-      #EDE1CF 65%,
-      #F7E5D5 100%
+      ellipse at 65% 55%,
+      rgba(81, 85, 89, 0.10) 0%,
+      rgba(110, 114, 115, 0.06) 40%,
+      rgba(110, 114, 115, 0) 80%
   );
   --shadow-50: 2px 2px 0 var(--royal-blue);
 
@@ -307,7 +307,8 @@ button {
   background-repeat: no-repeat;
   background-color: var(--gradient-main);
   padding-block: var(--space-md) 28%;
-  background-image: url("./images/bird-armour-mobile-wide.webp");
+  /*background-image: url("./images/bird-armour-mobile-wide.webp");*/
+  background-image: url("./images/bird-armour-mobile-up50.webp");
   height: auto;
   margin-inline: auto;
   aspect-ratio: auto;
@@ -609,10 +610,84 @@ button {
   color: var(--text-muted);
 }
 
+/* Mobile Drawer Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 50;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-sm);
+  background-color: var(--bg-ivory);
+  border-left: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox: ховає смугу прокрутки */
+  -ms-overflow-style: none; /* IE/Edge: ховає смугу прокрутки */
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu::-webkit-scrollbar {
+  display: none; /* Chrome/Safari: ховає фізичний бігунок скролу */
+}
+
+.mobile-menu.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-menu .nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.mobile-menu .nav-link {
+  display: block;
+  padding-block: 8px;
+  font-size: 1.05rem;
+}
+
+/* Mobile Menu Backdrop (left side next to 50% drawer) */
+.mobile-menu-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 50%;
+  height: 100vh;
+  background-color: rgba(12, 28, 54, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+
 /* Breakpoints */
 @media (min-width: 640px) {
   .hero-box {
     --space-mob-banner: 35px 0 22px 0;
+  }
+
+  .mobile-menu {
+    width: 50%;
   }
 
   .products-grid {
@@ -635,6 +710,14 @@ button {
 @media (min-width: 900px) {
   .container {
     padding-inline: var(--space-md);
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  .mobile-menu-backdrop {
+    display: none;
   }
 
   .nav-list {
